@@ -6,9 +6,6 @@
 #include <string>
 
 #define BYTES_PER_LINE 16
-#define HEX_COLUMN_WIDTH 50
-#define ASCII_COLUMN_WIDTH 200
-#define ADDRESS_COLUMN_WIDTH 80
 #define LINE_HEIGHT 20
 
 class CHexEdit

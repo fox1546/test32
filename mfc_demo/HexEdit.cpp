@@ -293,9 +293,13 @@ LRESULT CHexEdit::OnPaint(HDC hdc)
         m_nLinesPerPage = 1;
     }
 
-    int nAddressWidth = ADDRESS_COLUMN_WIDTH;
-    int nHexWidth = HEX_COLUMN_WIDTH;
-    int nAsciiWidth = ASCII_COLUMN_WIDTH;
+    int nAddressChars = 10;
+    int nHexChars = BYTES_PER_LINE * 3;
+    int nAsciiChars = BYTES_PER_LINE;
+
+    int nAddressWidth = nAddressChars * m_nCharWidth + 10;
+    int nHexWidth = nHexChars * m_nCharWidth;
+    int nAsciiWidth = nAsciiChars * m_nCharWidth;
 
     int nXAddress = 10;
     int nXHex = nXAddress + nAddressWidth;
@@ -350,9 +354,12 @@ LRESULT CHexEdit::OnPaint(HDC hdc)
 
 void CHexEdit::DrawLine(HDC hdc, int nLine, int nY)
 {
-    int nAddressWidth = ADDRESS_COLUMN_WIDTH;
-    int nHexWidth = HEX_COLUMN_WIDTH;
-    int nAsciiWidth = ASCII_COLUMN_WIDTH;
+    int nAddressChars = 10;
+    int nHexChars = BYTES_PER_LINE * 3;
+    int nAsciiChars = BYTES_PER_LINE;
+
+    int nAddressWidth = nAddressChars * m_nCharWidth + 10;
+    int nHexWidth = nHexChars * m_nCharWidth;
 
     int nXAddress = 10;
     int nXHex = nXAddress + nAddressWidth;
@@ -696,8 +703,12 @@ LRESULT CHexEdit::OnLButtonDown(WPARAM wParam, LPARAM lParam)
     int nX = LOWORD(lParam);
     int nY = HIWORD(lParam);
 
-    int nAddressWidth = ADDRESS_COLUMN_WIDTH;
-    int nHexWidth = HEX_COLUMN_WIDTH;
+    int nAddressChars = 10;
+    int nHexChars = BYTES_PER_LINE * 3;
+
+    int nAddressWidth = nAddressChars * m_nCharWidth + 10;
+    int nHexWidth = nHexChars * m_nCharWidth;
+
     int nXAddress = 10;
     int nXHex = nXAddress + nAddressWidth;
     int nXAscii = nXHex + nHexWidth + 20;
@@ -705,11 +716,11 @@ LRESULT CHexEdit::OnLButtonDown(WPARAM wParam, LPARAM lParam)
     int nLine = m_nScrollPos + (nY / m_nFontHeight);
     int nPos = nLine * BYTES_PER_LINE;
 
-    if (nX >= nXHex && nX < nXAscii - 20)
+    if (nX >= nXHex && nX < nXAscii)
     {
         int nColumn = (nX - nXHex) / (3 * m_nCharWidth);
         int nNibbleX = (nX - nXHex) % (3 * m_nCharWidth);
-        int nNibble = (nNibbleX < 2 * m_nCharWidth) ? 0 : 1;
+        int nNibble = 0;
         if (nNibbleX >= m_nCharWidth * 2)
         {
             nNibble = 1;
@@ -741,11 +752,14 @@ LRESULT CHexEdit::OnSetCursor(HWND hWndCursor, UINT nHitTest, UINT message)
         GetCursorPos(&pt);
         ScreenToClient(m_hWnd, &pt);
 
-        int nAddressWidth = ADDRESS_COLUMN_WIDTH;
-        int nHexWidth = HEX_COLUMN_WIDTH;
+        int nAddressChars = 10;
+        int nHexChars = BYTES_PER_LINE * 3;
+
+        int nAddressWidth = nAddressChars * m_nCharWidth + 10;
+        int nHexWidth = nHexChars * m_nCharWidth;
+
         int nXAddress = 10;
         int nXHex = nXAddress + nAddressWidth;
-        int nXAscii = nXHex + nHexWidth + 20;
 
         if (pt.x >= nXHex)
         {
