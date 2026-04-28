@@ -2,6 +2,7 @@
 #include "mfc_demo.h"
 #include "HexEdit.h"
 #include <commdlg.h>
+#include <strsafe.h>
 #include <string>
 
 #define MAX_LOADSTRING 100
@@ -202,7 +203,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         GetClientRect(hWnd, &rcClient);
         if (g_pHexEdit)
         {
-            MoveWindow(g_pHexEdit->m_hWnd, 0, 0,
+            MoveWindow(g_pHexEdit->GetHWND(), 0, 0,
                 rcClient.right - rcClient.left,
                 rcClient.bottom - rcClient.top, TRUE);
         }
@@ -211,9 +212,9 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
     case WM_SETFOCUS:
     {
-        if (g_pHexEdit && g_pHexEdit->m_hWnd)
+        if (g_pHexEdit && g_pHexEdit->GetHWND())
         {
-            SetFocus(g_pHexEdit->m_hWnd);
+            SetFocus(g_pHexEdit->GetHWND());
         }
         break;
     }

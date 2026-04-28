@@ -1,6 +1,7 @@
 #pragma once
 
 #include <windows.h>
+#include <strsafe.h>
 #include <vector>
 #include <string>
 
@@ -28,6 +29,7 @@ public:
     void DeleteByte();
     void SetData(const std::vector<BYTE>& data);
     const std::vector<BYTE>& GetData() const { return m_vData; }
+    HWND GetHWND() const { return m_hWnd; }
 
     static LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 
