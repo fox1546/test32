@@ -16,6 +16,13 @@
 #ifndef IDC_STATIC
 #define IDC_STATIC				-1
 #endif
+
+#define IDM_OPEN				110
+#define IDM_SAVE				111
+#define IDM_SAVEAS				112
+#define IDM_INSERT				113
+#define IDM_DELETE				114
+
 // 新对象的下一组默认值
 //
 #ifdef APSTUDIO_INVOKED
@@ -25,6 +32,6 @@
 #define _APS_NEXT_RESOURCE_VALUE	129
 #define _APS_NEXT_COMMAND_VALUE		32771
 #define _APS_NEXT_CONTROL_VALUE		1000
-#define _APS_NEXT_SYMED_VALUE		110
+#define _APS_NEXT_SYMED_VALUE		120
 #endif
 #endif
